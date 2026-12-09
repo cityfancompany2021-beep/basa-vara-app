@@ -16,7 +16,7 @@ jobs:
         with:
           flutter-version: '3.22.0'
           channel: 'stable'
-      - run: flutter create .
+      - run: flutter create --project-name basa_vara_app .
       - run: flutter pub get
       - run: dart run flutter_launcher_icons
       - run: flutter build apk --release
