@@ -152,7 +152,15 @@ class _HomePageState extends State<HomePage> {
 
   void _billDialog(Tenant t){
     final amt=TextEditingController(text:t.rent.toInt().toString());
-    showDialog(context:context, builder:(c)=>AlertDialog(title:Text(tr('বিল বানাও - ${t.name}','Make Bill')), content:Column(mainAxisSize:MainAxisSize.min, children:[Text('${tr('ভাড়া','Rent')}: ${t.rent.toInt()} Tk'), TextField(controller:amt, decoration:InputDecoration(labelText:tr('আদায় টাকা','Amount')), keyboardType:TextInputType.number)]), actions:[TextButton(onPressed:()=>Navigator.pop(c), child:Text(tr('বাতিল','Cancel'))), ElevatedButton(onPressed:(){ double v=double.tryParse(amt.text)??0; setState(()=>{t.paid+=v, history.insert(0,'${t.name} - ${v.toInt()} Tk - ${tr('আদায়','Collected')}')}); _save(); Navigator.pop(c); }, child:Text(tr('আদায় হইছে','Paid')))]));
+    showDialog(context:context, builder:(c)=>AlertDialog(title:Text(tr('বিল বানাও - ${t.name}','Make Bill')), content:Column(mainAxisSize:MainAxisSize.min, children:[Text('${tr('ভাড়া','Rent')}: ${t.rent.toInt()} Tk'), TextField(controller:amt, decoration:InputDecoration(labelText:tr('আদায় টাকা','Amount')), keyboardType:TextInputType.number)]), actions:[TextButton(onPressed:()=>Navigator.pop(c), child:Text(tr('বাতিল','Cancel'))), ElevatedButton(onPressed:(){
+      double v=double.tryParse(amt.text)??0;
+      setState((){
+        t.paid+=v;
+        history.insert(0,'${t.name} - ${v.toInt()} Tk - ${tr('আদায়','Collected')}');
+      });
+      _save();
+      Navigator.pop(c);
+    }, child:Text(tr('আদায় হইছে','Paid')))]));
   }
 }
 
