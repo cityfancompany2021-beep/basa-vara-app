@@ -17,6 +17,8 @@ jobs:
           flutter-version: '3.22.0'
           channel: 'stable'
       - run: flutter create --project-name basa_vara_app .
+      - run: flutter pub add shared_preferences image_picker url_launcher fl_chart pdf printing
+      - run: flutter pub add flutter_launcher_icons --dev
       - run: flutter pub get
       - run: dart run flutter_launcher_icons
       - run: flutter build apk --release
