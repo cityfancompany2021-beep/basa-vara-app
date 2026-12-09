@@ -24,7 +24,6 @@ jobs:
           cp /tmp/my_main.dart lib/main.dart
           cp /tmp/my_pubspec.yaml pubspec.yaml
           cp -r /tmp/my_assets assets || true
-          grep -q 'ndkVersion' android/app/build.gradle.kts || sed -i '/android {/a\    ndkVersion = "27.0.12077973"' android/app/build.gradle.kts
           cat android/app/build.gradle.kts | head -20
       - run: flutter pub get
       - run: flutter build apk --release
