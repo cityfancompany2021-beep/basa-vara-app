@@ -14,10 +14,10 @@ jobs:
           java-version: '17'
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.22.0'
+          flutter-version: '3.32.0'
           channel: 'stable'
       - run: flutter create --project-name basa_vara_app .
-      - run: flutter pub add shared_preferences image_picker url_launcher fl_chart pdf printing
+      - run: flutter pub add shared_preferences:^2.2.2 image_picker:^1.1.2 url_launcher:^6.2.6 fl_chart:^0.68.0 pdf:^3.11.0 printing:^5.13.0
       - run: flutter pub add flutter_launcher_icons --dev
       - run: flutter pub get
       - run: dart run flutter_launcher_icons
